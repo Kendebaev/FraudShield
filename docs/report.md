@@ -56,20 +56,22 @@ Official Kazakhstan materials describe phishing, fake websites and messenger fra
 
 | ID | Statement | Evidence and status |
 | --- | --- | --- |
-| E1 | Phishing and service impersonation are current problems | Supported by official source [10]. |
+| E1 | Phishing and service impersonation are current problems | Supported by official source [10] and 5/5 user discussions (`P1`–`P5`). |
 | E2 | Local data matters for evaluation | Supported by research [1, 2, 7]; applicability to our corpus must be evaluated. |
-| H1 | Users will manually paste messages | Hypothesis: validate in discussions and a mockup task. |
-| H2 | An explanation is more useful than colour alone | Hypothesis: assess understanding of the result. |
-| H3 | Telegram is preferable to a separate app | Hypothesis: ask about the preferred channel. |
-| H4 | Most users need check history | Hypothesis: assess usefulness and willingness to store text. |
+| H1 | Users will manually paste messages | **Partially validated (5/5):** willing to paste suspicious text if no PII/NDA is stored; mobile text selection in long HTML emails/images causes friction. |
+| H2 | An explanation is more useful than colour alone | **Validated (5/5):** all participants rejected colour-only verdicts and requested plain-language reasons + concrete advice (with colour as a supplementary cue). |
+| H3 | Telegram is preferable to a separate app | **Validated (5/5):** all participants preferred a Telegram Mini App over opening a separate browser; retain Mini App (`FR10`) alongside the web SPA. |
+| H4 | Most users need check history | **Refuted (0/5):** none wanted saved history or were willing to register for it; keep anonymous checking as the zero-login default and history strictly opt-in (`FR6`). |
 
-## User discussion plan
+## User discussion findings (DIP-2)
 
-Before freezing requirements, conduct 3-5 discussions with audience representatives: a student, a working banking-app user, an adult with limited digital experience and, if available, a support specialist. Participation is voluntary. Do not collect passwords, verification codes, financial details or identifiable private correspondence.
+On 14 December 2026, we conducted 5 anonymised user discussions (`P1`–`P5`, ages 20–50: a university student, an office worker using corporate email, two working banking-app users, and an older adult with limited digital experience; 2 RU-preferred and 3 KZ-preferred/bilingual). Participation was voluntary with explicit consent for anonymised notes and quotations; no passwords, verification codes, financial details, or identifiable private correspondence were collected. Full records are stored in `evidence/discussions/P1.md`–`P5.md` and synthesised in `evidence/user_discussions_summary.md`.
 
-Ask about the most recent suspicious message, how it was checked, difficulties, willingness to share data, preferred language and channel, interpretation of "no clear risk indicators detected" and actions after a warning. Finish with an unassisted mockup task.
-
-For each discussion, record the date, anonymised participant code, audience category, consent, actual responses, findings and related requirements. Store records in evidence/. Record requirement changes as decisions. No actual discussion records were supplied; this item remains outstanding.
+Key validated findings and resulting requirement/UX decisions:
+- **Mockup usability (NFR7):** 5/5 participants completed the verification, result, and unavailable-state walkthrough unassisted (meeting the ≥ 4/5 threshold on static mockups), while 5/5 flagged the English default UI as a defect → **Decision:** auto-detect `RU`/`KZ` from browser or Telegram locale on first launch (`FR5`).
+- **Conservative wording policy:** 5/5 participants interpreted *"No clear risk indicators detected"* conservatively and stated they would still verify via official banking/eGov apps.
+- **Result affordances (`FR4`):** 5/5 requested supplementary colour badges (never colour-only) and quick official Kazakhstan bank/`1414` contact references.
+- **Channel & scope note (`DIP-9`):** While `P2` reported a corporate phishing email (matching the supervisor-recommended email focus), 4/5 recent incidents occurred in WhatsApp/Telegram, and 5/5 requested screenshot/OCR or Telegram forwarding (recorded as Post-MVP / Future Work to preserve MVP scope and offline URL safety).
 
 
 # 3 Scientific literature review
@@ -266,7 +268,7 @@ The first screen explains the purpose, input limit and absence of automatic stor
 
 The low-signal state retains: "This does not guarantee safety. Verify the sender through an official channel." Error screens do not show a green checkmark. History controls appear after sign-in; consent to history storage does not imply consent to research use.
 
-The three static mockups cover UC1-2 and the error state. History, Kazakh localisation and Telegram sign-in require further design. Detailed interaction specifications are in prototype/wireframes.md. User validation has not yet taken place.
+The three static mockups cover UC1-2 and the error state. History, Kazakh localisation and Telegram sign-in require further design. Detailed interaction specifications are in `prototype/wireframes.md`. Static mockup validation with 5 participants (`P1`–`P5`, 14 December 2026) met the `NFR7` unassisted-completion target (5/5) and identified three immediate UX refinements: auto-detecting `RU`/`KZ` instead of defaulting to English, adding supplementary colour-coded risk badges, and displaying official Kazakhstan bank/`1414` contact numbers on the result screen.
 
 
 # 10 Verification and evaluation protocol
@@ -351,13 +353,13 @@ The supplied 24 October snapshot contains 15 assigned tasks: 7 for Nurassyl/admi
 
 ## Outstanding evidence
 
-1. Actual records of 3-5 user discussions or a documented client agreement.
+1. ~~Actual records of 3-5 user discussions or a documented client agreement.~~ *(Completed on 14 December 2026 under DIP-2; see `evidence/discussions/P1.md`–`P5.md` and `evidence/user_discussions_summary.md`.)*
 2. Substantive supervisor feedback and linked responses.
 3. A documented team review of the submitted materials; no formal GitHub reviews were recorded at the readiness check.
 4. Verification of task deadlines and reviewer access to the live tracker.
 5. The final reviewed submission tag and confirmation that the Microsoft form has been submitted.
 
-Repository contributions, personal task assignments and the updated screenshot PDF are now available. They do not establish completed interviews, experiments, peer review or supervisor approval. Access checks and formal submission remain unconfirmed.
+Repository contributions, personal task assignments, the updated screenshot PDF, and 5 anonymised user discussion records (`DIP-2`) are now available. They do not yet establish completed ML experiments, formal peer review, or final supervisor approval.
 
 
 # References
