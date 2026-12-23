@@ -8,7 +8,7 @@ We are developing FraudShield to help users in Kazakhstan assess suspicious mess
 
 We are at the analysis and design stage. Our repository contains the project report, literature review, system and technology comparisons, requirements, architecture diagrams, interface mockups and an evaluation plan. We track 15 project tasks in [YouTrack](https://frauddetect.youtrack.cloud/issues/DIP).
 
-The application has not been implemented yet, so there are no installation instructions, runtime environment variables or executable application tests at this stage. We have no measured detection results. User discussion records are not yet available. The team has recorded the supervisor's recommendations from chat correspondence in [supervisor_review.md](evidence/supervisor_review.md); final supervisor comments and approval are pending. Teammate comments on the report have led to documentation corrections; no formal GitHub PR reviews are recorded.
+The application has not been implemented yet, so there are no installation instructions, runtime environment variables or executable application tests at this stage. We have no measured detection results. Five anonymised user discussions (`P1`–`P5`, DIP-2) have been completed and synthesised in [user_discussions_summary.md](evidence/user_discussions_summary.md) and [evidence/discussions/](evidence/discussions/). The team has recorded the supervisor's recommendations from chat correspondence in [supervisor_review.md](evidence/supervisor_review.md); final supervisor comments and approval are pending. Teammate comments on the report have led to documentation corrections; no formal GitHub PR reviews are recorded.
 
 ## Planned application
 
@@ -36,7 +36,8 @@ Our supervisor is Azamat Galymzhanovich Serek, Associate Professor.
 - [Evaluation plan](tests/verification_plan.md)
 - [Task list](management/tasks.csv), [management overview](management/README.md) and [contribution records](management/contributions.md)
 - [Actual board and task screenshots](management/YouTrack_Board_and_Tasks.pdf)
-- [User discussion template](evidence/interview_template.md), not yet completed
+- [User discussion records (P1–P5)](evidence/discussions/) and [synthesis & requirement impact](evidence/user_discussions_summary.md) (DIP-2, completed 14 December 2026)
+- [User discussion template](evidence/interview_template.md)
 - [Recorded supervisor recommendations and team responses](evidence/supervisor_review.md), pending supervisor confirmation
 
 ## Project organisation
