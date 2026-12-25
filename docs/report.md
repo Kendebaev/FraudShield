@@ -2,11 +2,11 @@ FraudShield
 
 Development of an Application for Detecting Phishing and Fraudulent Messages
 
-First probationary period submission materials
+December progress and technical design report
 
 Software Engineering
 
-Updated: 24 October 2026
+Reporting period: 8–14 December 2026
 
 Team:
 
@@ -17,10 +17,32 @@ Supervisor: Azamat Galymzhanovich Serek, Associate Professor
 
 The project supports manual checking of suspicious text and links, with explanations of risk indicators. This submission presents domain analysis, requirements, architecture, mockups and an evaluation plan.
 
-Status: working draft for team and supervisor review. User interviews, verified test results and substantive supervisor feedback require actual evidence. Section 11 lists the outstanding evidence.
+Prepared for supervisor review. This report presents the current design, the December user findings and the proposed evaluation.
 
 
 <!-- TOC -->
+
+# December progress for supervisor review
+
+## Reporting period 8–14 December 2026
+
+FraudShield is being designed to help Russian- and Kazakh-speaking users in Kazakhstan assess suspicious text and embedded links before acting. Following supervisor feedback, phishing email is the intended focus for the diploma implementation and evaluation.
+
+| December workstream | Status for this reporting period |
+| --- | --- |
+| DIP-2 User discussions | Five anonymised discussions and their synthesis are documented. All five participants completed the static mockup walkthrough unassisted. [Discussion evidence](https://github.com/Kendebaev/FraudShield/blob/main/evidence/user_discussions_summary.md). |
+| DIP-6 Quality attributes and architecture | The team reported completing the requirements and architecture specification. Sections 6–8 present measurable targets, diagrams and the draft API contract. [Architecture sources](https://github.com/Kendebaev/FraudShield/tree/main/diagrams). |
+| DIP-7, DIP-8 and DIP-9 Email adaptation | Revise email scenarios and RU/KZ wording, confirm the pilot collection plan, and record supervisor feedback. |
+| DIP-13 and DIP-14 Implementation | Implement the deterministic B0 baseline and the first API path for anonymous checking. |
+
+The team estimated that approximately 45% of the December plan was complete as of 14 December. The repository contains design materials and the evaluation protocol. Implementation and measured detection results are pending.
+
+## Online project materials
+
+[View the interface mockups](https://github.com/Kendebaev/FraudShield/blob/main/prototype/mockups.png) and the [interaction specification](https://github.com/Kendebaev/FraudShield/blob/main/prototype/wireframes.md). The online preview shows the static design boards. Deployment is planned for a later implementation stage.
+
+[GitHub repository](https://github.com/Kendebaev/FraudShield) and [YouTrack project](https://frauddetect.youtrack.cloud/issues/DIP).
+
 
 # 1 Project proposal
 
@@ -34,16 +56,16 @@ Develop and evaluate an application prototype that accepts message text, identif
 
 ## Objectives
 
-1. Study smishing detection approaches and limitations of available datasets.
+1. Review phishing detection approaches and the limitations of available datasets. Use the earlier smishing review to inform methods and expand coverage of phishing email.
 2. Validate user needs and agree measurable requirements.
-3. Prepare an anonymised corpus and annotation guidelines.
+3. Prepare an anonymised email corpus and annotation guidelines.
 4. Implement the client, API, opt-in history and analysis module.
 5. Compare rules, a simple text classifier and an extended approach.
 6. Evaluate detection quality, false alarms, latency and explanation clarity.
 
 ## Scope
 
-The MVP includes manual text entry, URL extraction without visiting links, explanations and optional check history. The main channel is a mobile web application; a Telegram Mini App is considered as a wrapper. Automatic access to SMS or private chats, call analysis, OCR, payment blocking and guarantees of message safety are outside the MVP.
+The MVP will prioritise pasted phishing email text for RU/KZ checking. It includes manual text entry, local URL extraction, explanations and optional check history. Email-specific scenarios and corpus criteria are under revision. The main channel is a mobile web application; a Telegram Mini App is considered as a wrapper. Automatic access to SMS or private chats, call analysis, OCR, payment blocking and guarantees of message safety are outside the MVP.
 
 ## Engineering challenges and expected outcome
 
@@ -65,13 +87,13 @@ Official Kazakhstan materials describe phishing, fake websites and messenger fra
 
 ## User discussion findings (DIP-2)
 
-On 14 December 2026, we conducted 5 anonymised user discussions (`P1`–`P5`, ages 20–50: a university student, an office worker using corporate email, two working banking-app users, and an older adult with limited digital experience; 2 RU-preferred and 3 KZ-preferred/bilingual). Participation was voluntary with explicit consent for anonymised notes and quotations; no passwords, verification codes, financial details, or identifiable private correspondence were collected. Full records are stored in `evidence/discussions/P1.md`–`P5.md` and synthesised in `evidence/user_discussions_summary.md`.
+On 14 December 2026, we conducted 5 anonymised user discussions (`P1`–`P5`, ages 20–50: a university student, an office worker using corporate email, two working banking-app users, and an older adult with limited digital experience; 2 RU-preferred and 3 KZ-preferred/bilingual). The team recorded consent for anonymised notes and quotations. [Individual discussion records](https://github.com/Kendebaev/FraudShield/tree/main/evidence/discussions) and [requirement synthesis](https://github.com/Kendebaev/FraudShield/blob/main/evidence/user_discussions_summary.md).
 
 Key validated findings and resulting requirement/UX decisions:
 - **Mockup usability (NFR7):** 5/5 participants completed the verification, result, and unavailable-state walkthrough unassisted (meeting the ≥ 4/5 threshold on static mockups), while 5/5 flagged the English default UI as a defect → **Decision:** auto-detect `RU`/`KZ` from browser or Telegram locale on first launch (`FR5`).
 - **Conservative wording policy:** 5/5 participants interpreted *"No clear risk indicators detected"* conservatively and stated they would still verify via official banking/eGov apps.
 - **Result affordances (`FR4`):** 5/5 requested supplementary colour badges (never colour-only) and quick official Kazakhstan bank/`1414` contact references.
-- **Channel & scope note (`DIP-9`):** While `P2` reported a corporate phishing email (matching the supervisor-recommended email focus), 4/5 recent incidents occurred in WhatsApp/Telegram, and 5/5 requested screenshot/OCR or Telegram forwarding (recorded as Post-MVP / Future Work to preserve MVP scope and offline URL safety).
+- **Channel & scope note (`DIP-9`):** While `P2` reported a corporate phishing email (matching the supervisor-recommended email focus), 4/5 recent incidents occurred in WhatsApp/Telegram, and 5/5 requested screenshot/OCR and 4/5 requested Telegram forwarding (recorded as Post-MVP / Future Work to preserve MVP scope and offline URL safety).
 
 
 # 3 Scientific literature review
@@ -149,7 +171,7 @@ Assess integration effort, reproducible builds, latency, cost and the ability to
 
 # 6 Functional requirements
 
-Must means required for the MVP; Should indicates the next priority. Requirements remain provisional until user discussions and supervisor approval. Acceptance criteria describe future checks, not completed tests.
+Must means required for the MVP; Should indicates the next priority. The December discussions informed the design. Supervisor approval is pending. Acceptance criteria describe future checks, not completed tests.
 
 | ID | Priority | Requirement | Acceptance criterion |
 | --- | --- | --- | --- |
@@ -157,8 +179,8 @@ Must means required for the MVP; Should indicates the next priority. Requirement
 | FR2 | Must | Extract and parse links | Extract all URLs in the control set without automatically visiting or downloading sites. |
 | FR3 | Must | Analysis result | Return risk_level, reasons, model_version and status. A failure returns status=unavailable, without a green result. |
 | FR4 | Must | Understandable explanation | Each detected signal has an explanation and advice; absence of signals is not a safety guarantee. |
-| FR5 | Must | RU/KZ interface selection | Display input controls, results, errors and guidance in the selected language; do not silently translate the original text. |
-| FR6 | Must | History with explicit consent | Do not store text by default. Consented records are available only to their owner. |
+| FR5 | Must | RU/KZ interface selection | Select RU or KZ from the locale on first use and allow switching. Show controls, results, errors and guidance in the selected language. Preserve original input. |
+| FR6 | Must | History with explicit consent | Allow anonymous checking by default. Require sign-in and explicit consent to save history. Only the owner can access saved records. |
 | FR7 | Must | Delete a saved check | The owner can delete a record; subsequent reads return 404; prohibit access by other users. |
 | FR8 | Should | Result feedback | Keep feedback separate from expert labels; do not automatically add it to training data. |
 | FR9 | Must | Analysis version tracking | Saved results include algorithm version, timestamp and response schema version. |
@@ -188,7 +210,7 @@ Internal categories are high, suspicious and low_signal. User-facing labels are 
 
 Users submit text manually and receive an assessment. The team manages corpus and model versions. External URL reputation checks are optional; the default analysis does not visit links. The architecture requires no access to private chats or SMS.
 
-[System context diagram](../diagrams/context.pdf); editable source: [context.mmd](../diagrams/context.mmd).
+Figure 1. System context. [PDF export](../diagrams/context.pdf) and [editable source](../diagrams/context.mmd).
 
 ## Main flow UC1
 
@@ -197,7 +219,7 @@ The user pastes a message → the interface checks length → the API validates 
 
 # 7 Use case diagram
 
-[Use case diagram](../diagrams/usecase.pdf); editable source: [usecase.puml](../diagrams/usecase.puml).
+Figure 2. Core checking and optional account use cases. [PDF export](../diagrams/usecase.pdf) and [editable source](../diagrams/usecase.puml).
 
 | Use case | Precondition | Success / exception |
 | --- | --- | --- |
@@ -211,7 +233,7 @@ Feedback FR8 is an optional action after a result. Telegram authentication FR10 
 
 # 7 Components and data
 
-[Component diagram](../diagrams/components.pdf); editable source: [components.mmd](../diagrams/components.mmd).
+Figure 3. Client, API, analysis and optional history components. [PDF export](../diagrams/components.pdf) and [editable source](../diagrams/components.mmd).
 
 | Entity | Purpose and main fields |
 | --- | --- |
@@ -260,7 +282,7 @@ POST /api/v1/feedback: optional feedback; does not automatically change the refe
 
 ![Checking, result and unavailable-state mockups](../prototype/mockups.png)
 
-Editable vector source: [mockups.svg](../prototype/mockups.svg). Restored from the original report; these are design mockups, not an implemented interface.
+Figure 4. Static mockups used in the walkthrough: message entry, risk explanation and service unavailability. [Online preview](../prototype/mockups.png) and [editable source](../prototype/mockups.svg).
 
 ## Key interactions
 
@@ -275,7 +297,7 @@ The three static mockups cover UC1-2 and the error state. History, Kazakh locali
 
 ## Data and annotation
 
-Planned pilot: 600 anonymised messages, 300 each for RU and KZ. Target per language: 150 fraudulent and 150 legitimate messages (300 fraudulent and 300 legitimate overall). These are collection targets, not an existing dataset. If data is insufficient, report actual coverage and uncertainty instead of replacing authentic data with generated examples.
+The earlier protocol proposes a pilot of 600 anonymised messages, 300 each for RU and KZ. Confirm that these targets are feasible for the email corpus before collection. Target per language: 150 fraudulent and 150 legitimate messages (300 fraudulent and 300 legitimate overall). These are collection targets, not an existing dataset. If data is insufficient, report actual coverage and uncertainty instead of replacing authentic data with generated examples.
 
 Sources: lawfully available public corpora; voluntary anonymised examples; controlled artificial examples for unit tests, labelled as synthetic. Remove identifiers and secret codes. Retain language, date, campaign and URL signals; do not automatically open malicious links.
 
@@ -327,7 +349,7 @@ YouTrack accounts: admin (Nurassyl) and askmirkhanov (Askhat).
 
 ## Working process
 
-One repository serves both team members. Task IDs appear in branches and commit/PR descriptions. The current CSV records owners, expected work, acceptance criteria and priorities; task deadlines must be verified in YouTrack because they are not included in the supplied snapshot.
+One repository serves both team members. Task IDs appear in branches and commit/PR descriptions. The October CSV records the original owners, expected work, acceptance criteria and priorities. See YouTrack for live status and deadlines.
 
 PRs #1, #2 and #3 were merged on 24 October 2026, and main contains their changes. No formal GitHub reviews were recorded at the readiness check. A merge is not evidence of substantive peer review; the team still needs to record actual review findings and resulting corrections. Future changes should be reviewed by another team member before merging.
 
@@ -335,9 +357,9 @@ The supervisor and commission need access to all materials. The current reposito
 
 ## Submission preparation
 
-Before the 24 October 2026 submission deadline of 18:00, review the remaining evidence, reconcile the report, verify commission access and prepare the final attachments. The `pre-defense-1` tag identifies the first pre-defense submission snapshot. Use the PDF attachments from that same tagged version. The tag does not establish supervisor approval; after submission, it must remain fixed.
+The [pre-defense-1 tag](https://github.com/Kendebaev/FraudShield/tree/pre-defense-1) preserves the October pre-defense submission snapshot. This report records the December progress review.
 
-The supplied 24 October snapshot contains 15 assigned tasks: 7 for Nurassyl/admin and 8 for Askhat/askmirkhanov. There are 8 Backlog, 2 Develop and 5 Review tasks; none are marked Done. The assignments identify responsibility, not completed work. See management/README.md, management/tasks.csv and the two-page board/task PDF.
+The [October board and task screenshots](../management/YouTrack_Board_and_Tasks.pdf) document the original assignments. December discussion evidence for DIP-2 is linked in Section 2.
 
 
 # 11 Risks and submission readiness
@@ -353,13 +375,10 @@ The supplied 24 October snapshot contains 15 assigned tasks: 7 for Nurassyl/admi
 
 ## Outstanding evidence
 
-1. ~~Actual records of 3-5 user discussions or a documented client agreement.~~ *(Completed on 14 December 2026 under DIP-2; see `evidence/discussions/P1.md`–`P5.md` and `evidence/user_discussions_summary.md`.)*
-2. Substantive supervisor feedback and linked responses.
-3. A documented team review of the submitted materials; no formal GitHub reviews were recorded at the readiness check.
-4. Verification of task deadlines and reviewer access to the live tracker.
-5. The final reviewed submission tag and confirmation that the Microsoft form has been submitted.
-
-Repository contributions, personal task assignments, the updated screenshot PDF, and 5 anonymised user discussion records (`DIP-2`) are now available. They do not yet establish completed ML experiments, formal peer review, or final supervisor approval.
+1. Confirm the revised email scope, localisation and data collection criteria with the supervisor.
+2. Implement the anonymous check, the B0 baseline and the first API flow.
+3. Record test results, per-language detection metrics and latency after implementation.
+4. Document team review and link the changes made in response to supervisor feedback.
 
 
 # References
