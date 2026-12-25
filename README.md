@@ -16,7 +16,7 @@ Following the supervisor's recommendation, the intended focus is phishing email 
 
 The current MVP design covers manual message entry, local URL parsing without opening links, risk explanations and optional check history. It does not include automatic access to private chats or SMS, call analysis or payment blocking.
 
-Our proposed stack is React, Express, FastAPI and PostgreSQL. The existing design also considers a Telegram Mini App; its relevance should be reassessed as part of the email-focused revision. These choices are provisional.
+Our chosen stack is React, one FastAPI service for the API and analysis, and PostgreSQL (DIP-4, report section 5). A Telegram Mini App is planned as a wrapper after the web version. The API contract and error model are in report section 8. The sign-in method for optional history is still open.
 
 ## Team
 
