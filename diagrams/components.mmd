@@ -1,6 +1,6 @@
 flowchart LR
- C[React web / Telegram wrapper] -->|HTTPS JSON| A[Express API]
- A -->|REST JSON| M[FastAPI analyser]
+ C[React web / Telegram wrapper] -->|HTTPS JSON| A[FastAPI service: user API]
+ A -->|Module call| M[Analyser module]
  A -->|Opt-in history| D[(PostgreSQL)]
  M --> T[Text classifier / rules]
  M --> U[Local URL structure analysis]

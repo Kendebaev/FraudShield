@@ -6,7 +6,7 @@ First probationary period submission materials
 
 Software Engineering
 
-Updated: 24 October 2026
+Updated: 25 December 2026
 
 Team:
 
@@ -17,7 +17,7 @@ Supervisor: Azamat Galymzhanovich Serek, Associate Professor
 
 The project supports manual checking of suspicious text and links, with explanations of risk indicators. This submission presents domain analysis, requirements, architecture, mockups and an evaluation plan.
 
-Status: working draft for team and supervisor review. User interviews, verified test results and substantive supervisor feedback require actual evidence. Section 11 lists the outstanding evidence.
+Status: working draft for team and supervisor review. Verified test results and substantive supervisor feedback require actual evidence. Section 11 lists the outstanding evidence.
 
 
 <!-- TOC -->
@@ -69,7 +69,7 @@ On 14 December 2026, we conducted 5 anonymised user discussions (`P1`–`P5`, ag
 
 Key validated findings and resulting requirement/UX decisions:
 - **Mockup usability (NFR7):** 5/5 participants completed the verification, result, and unavailable-state walkthrough unassisted (meeting the ≥ 4/5 threshold on static mockups), while 5/5 flagged the English default UI as a defect → **Decision:** auto-detect `RU`/`KZ` from browser or Telegram locale on first launch (`FR5`).
-- **Conservative wording policy:** 5/5 participants interpreted *"No clear risk indicators detected"* conservatively and stated they would still verify via official banking/eGov apps.
+- **Conservative wording policy:** 5/5 participants interpreted "No clear risk indicators detected" conservatively and stated they would still verify via official banking/eGov apps.
 - **Result affordances (`FR4`):** 5/5 requested supplementary colour badges (never colour-only) and quick official Kazakhstan bank/`1414` contact references.
 - **Channel & scope note (`DIP-9`):** While `P2` reported a corporate phishing email (matching the supervisor-recommended email focus), 4/5 recent incidents occurred in WhatsApp/Telegram, and 5/5 requested screenshot/OCR or Telegram forwarding (recorded as Post-MVP / Future Work to preserve MVP scope and offline URL safety).
 
@@ -132,19 +132,25 @@ Before integrating external URL services, verify pricing, terms, data transfers 
 
 # 5 Technology selection
 
-These are provisional decisions for team discussion. Finalise the stack after reviewing team skills and a short technical prototype. Planned responsibilities follow the supplied project proposals.
+These are the technology decisions for the MVP, recorded on 25 December 2026 (DIP-4). Nothing has been implemented or measured yet, and A. N. Amirkhanov's review of this section is not recorded yet. The reconsideration criteria below state when a decision should be reopened.
 
-| Decision | Alternatives | Proposed choice and rationale |
+| Decision | Alternatives | Choice and rationale |
 | --- | --- | --- |
-| Server API | Node.js + Express; Python + FastAPI; ASP.NET Core | Express for the user API and FastAPI for analysis fit the roles and Python ecosystem. Trade-off: two services. Consolidate in FastAPI if maintenance becomes difficult [15,16,20]. |
+| Server API | Python + FastAPI; Node.js + Express; ASP.NET Core | One FastAPI service for the user API and the analysis [15]. The analyser needs Python for scikit-learn [19] in any case. Express [16] or ASP.NET Core [20] would add a second language, a second deployment and an internal network call to a two-person project. Trade-off: analysis load shares the service with history requests. |
+| Component communication | Direct call inside the service; REST/JSON between services; gRPC; task queue | The client uses REST/JSON over HTTPS. The API calls the analyser as a separate Python module, so there is no second contract to maintain. gRPC suits separate services; a queue suits long-running jobs, while a check must finish within 5 s (NFR2). |
 | Storage | PostgreSQL; SQLite; MongoDB | PostgreSQL supports user, check, version and feedback relationships; JSONB stores explanations [17]. SQLite is simpler locally; MongoDB suits documents but offers no clear advantage for this relational model. |
-| Client channel | Mobile web / React; Telegram Mini App; native app | Responsive web as the main client; Telegram Mini App as a wrapper [18]. No app installation is required; evaluate Telegram authentication and platform constraints separately. |
+| Client channel | Mobile web / React; Telegram Mini App; native app | Responsive React web as the main client; Telegram Mini App as a wrapper around the same interface [18], added after the web version (FR10, Should). No app installation is required. |
 | Text analysis | Rules; TF-IDF + logistic regression; multilingual encoder | Rules as B0, TF-IDF as B1 [19], encoder as candidate B2 [1,8]. Choose B2 based on measurements. An external LLM requires a separate consent and cost experiment. |
-| Component communication | REST/JSON; gRPC; task queue | REST/JSON offers straightforward debugging and contract checks for manual MVP requests. gRPC fits stricter requirements; a queue fits long-running asynchronous jobs. |
+
+The earlier draft proposed two services, Express for the user API and FastAPI for analysis. It is replaced by one service because the second stack added work without covering any requirement that FastAPI does not cover.
 
 ## Reconsideration criteria
 
-Assess integration effort, reproducible builds, latency, cost and the ability to keep private text out of external services. If two server stacks add little value, consolidate the API. Next.js is optional: SEO and server rendering are not primary requirements for the checking form.
+Move the analyser into its own service if load tests (T5) show that it prevents the API from meeting NFR1 or NFR2, or if encoder B2 needs different hardware. The analyser therefore stays a separate module with one entry point: text and language in, result out. Also assess reproducible builds, cost and the ability to keep private text out of external services. Next.js is optional: SEO and server rendering are not primary requirements for the checking form.
+
+## Open decision
+
+The sign-in method for history (FR6) is not chosen. It must be agreed before the history endpoints are implemented. Anonymous checking does not depend on it.
 
 
 # 6 Functional requirements
@@ -216,7 +222,7 @@ Feedback FR8 is an optional action after a result. Telegram authentication FR10 
 | Entity | Purpose and main fields |
 | --- | --- |
 | User | id, auth_provider, provider_subject; avoid unnecessary profile data. |
-| Check | id, user_id, created_at, risk_level, reasons_json, model_version, retention_until; store text only with separate consent. |
+| Check | id, user_id, created_at, language, risk_level, reasons_json, urls_json, model_version, schema_version, retention_until; store text and URLs only with separate consent. |
 | Feedback | id, check_id, user_id, verdict, comment; keep user opinions separate from expert labels. |
 | DatasetItem | id, sanitized_text, language, label, source, source_date, consent_or_license, campaign_group, split, annotation_version. |
 
@@ -225,23 +231,47 @@ Anonymous checks do not create database history. A retention period must be expl
 
 # 8 Contracts and traceability
 
-## Draft API contract
+## API contract
 
-POST /api/v1/checks/analyze
+Version 1, recorded on 25 December 2026 (DIP-4). This is a design, not an implemented API. All paths start with /api/v1. Requests and responses use JSON in UTF-8 over HTTPS. Endpoints marked "sign-in" require a session token in the Authorization header; checking a message never does.
 
-Request: text (1-5000 characters), language (ru/kk/auto). Anonymous message text is not stored.
+| Endpoint | Request | Success response |
+| --- | --- | --- |
+| POST /checks/analyze | text: 1-5000 characters, required. language: ru, kk or auto; default auto. | 200: request_id, status=completed, risk_level, language, reasons[], urls[], model_version, schema_version, processing_ms. Nothing is stored. |
+| POST /history (sign-in) | text and language as above. consent: must be true. store_text: true or false; default false. | 201: saved record with id, created_at, retention_until and the result fields. |
+| GET /history (sign-in) | limit: 1-50, default 20. offset: default 0. | 200: items[] and total; only the owner's records, newest first, without message text or URLs. |
+| GET /history/{id} (sign-in) | Record id in the path. | 200: one saved record; text and urls[] only if store_text was true. |
+| DELETE /history/{id} (sign-in) | Record id in the path. | 204 without a body. Later reads return 404. |
+| POST /feedback (sign-in) | check_id: own saved record. verdict: correct, incorrect or unsure. comment: optional, up to 500 characters. | 201: id, created_at. Does not change the reference label. |
 
-Response 200: request_id, status=completed, risk_level, reasons[], urls[], model_version, processing_ms. Reasons contain code and description.
+## Field rules
 
-Errors: 422 invalid input; 429 rate limit exceeded; 503 analysis unavailable. A failure must not return risk_level=low_signal.
+- text: the pasted message, including any subject or sender lines the user copied. Length is counted in Unicode code points before normalisation. Text containing only whitespace counts as empty.
+- risk_level: high, suspicious or low_signal. The API returns no probability because calibration has not been validated.
+- reasons[]: code, description and advice. Description and advice contain both ru and kk text, so changing the interface language does not require another check. For low_signal the list may be empty.
+- urls[]: raw, host and flags[]. Flags are missing_scheme, idn, ip_address, userinfo and malformed; host is null for a malformed address. The service never opens a link.
+- POST /history analyses the text again on the server and saves that result. An anonymous result is not kept on the server, and a result sent back by the client could have been altered.
+- retention_until uses the provisional 30-day period from section 7.
 
-POST /api/v1/history: save a result with explicit consent for an authenticated user.
+## Error model
 
-GET /api/v1/history: current owner's history.
+Every error has the same body: request_id, status and error. The error object contains code, message and, for invalid input, fields[] with name and rule. Status is "unavailable" for 5xx responses and "error" for the rest. An error never contains risk_level, and neither the response nor the log repeats the submitted text. The client shows its own RU/KZ wording for each code.
 
-DELETE /api/v1/history/{id}: delete an owned record.
+| HTTP status and code | When | What the client does |
+| --- | --- | --- |
+| 401 not_authenticated | A sign-in endpoint is called without a valid session. | Offers sign-in; checking stays available. |
+| 404 not_found | The record does not exist, was deleted or belongs to another user. The three cases look identical, so other users' records are not revealed. | Says the record is not available and refreshes the list. |
+| 413 payload_too_large | The request body exceeds 64 KB. | Asks the user to shorten the text. |
+| 422 invalid_input | Rules: missing, empty, too_long, unsupported_value, consent_required or malformed_json. | Marks the field and keeps the entered text. |
+| 429 rate_limited | Too many requests. The Retry-After header gives the wait in seconds; the limit is a configuration value. | Shows the wait and keeps the text. |
+| 500 internal_error | Unexpected failure. | Shows the unavailable screen and offers retry. |
+| 503 analysis_unavailable | The analyser failed, is not loaded or exceeded the 4 s server limit. | Shows the unavailable screen and offers retry; never a low-risk result. |
 
-POST /api/v1/feedback: optional feedback; does not automatically change the reference label.
+The client stops waiting after 5 s and shows the same unavailable screen (NFR2). FastAPI's default validation error can repeat the submitted value, so it must be replaced with the format above (NFR3).
+
+Example: {"request_id": "r-102", "status": "error", "error": {"code": "invalid_input", "message": "Request validation failed", "fields": [{"name": "text", "rule": "too_long"}]}}
+
+New optional fields may be added within version 1. Removing or renaming a field, or changing its meaning, requires /api/v2.
 
 ## Requirements, components and verification
 
@@ -348,12 +378,12 @@ The supplied 24 October snapshot contains 15 assigned tasks: 7 for Nurassyl/admi
 | Template leakage across splits | A. N. Amirkhanov | Deduplicate and group campaigns/domains; manually inspect similar messages. |
 | False sense of safety | Both members | Use cautious wording, a separate error state and measurement of missed fraud. |
 | Disclosure of private text | N. A. Kendebaev | No storage by default; separate consent; no automatic external text analysis. |
-| Complexity of two server stacks | N. A. Kendebaev | Define contracts and integration smoke checks; consolidate the API if delays arise. |
+| Analysis load slows the shared API service | N. A. Kendebaev | Keep the analyser a separate module with a 4 s limit; measure with T5 and split the service if NFR1 or NFR2 fails. |
 | Inaccessible submission links | N. A. Kendebaev | Verify with reviewer access; confirm permissions before submission. |
 
 ## Outstanding evidence
 
-1. ~~Actual records of 3-5 user discussions or a documented client agreement.~~ *(Completed on 14 December 2026 under DIP-2; see `evidence/discussions/P1.md`–`P5.md` and `evidence/user_discussions_summary.md`.)*
+1. Completed on 14 December 2026 (DIP-2): records of 5 user discussions; see `evidence/discussions/P1.md`–`P5.md` and `evidence/user_discussions_summary.md`.
 2. Substantive supervisor feedback and linked responses.
 3. A documented team review of the submitted materials; no formal GitHub reviews were recorded at the readiness check.
 4. Verification of task deadlines and reviewer access to the live tracker.
