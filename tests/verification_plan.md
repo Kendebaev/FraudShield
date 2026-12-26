@@ -67,6 +67,16 @@ All checks below are planned, not executed.
 | T6 — model evaluation | Frozen grouped split, B0/B1 and B2 if available, per-language metrics and uncertainty | Reproducible split/configuration and results; no leakage; assess provisional targets without claiming unmeasured success. NFR5, NFR6. |
 | T7 — usability | Five consenting volunteers complete a message check without assistance and explain the warning | Record completion count, time and misunderstandings; target 4/5 successful completions; explicitly disclose small sample size. NFR7. |
 
+### API contract cases for T1, T3 and T4
+
+| Case | Action | Expected outcome |
+| --- | --- | --- |
+| T1a | Submit whitespace only to `POST /api/v1/checks/analyze`. | HTTP 422, `status=error`, `invalid_input`, field `text`, rule `empty`. Omit `risk_level`. Let the user edit the input. |
+| T3a | Simulate an analyser exceeding the four-second server limit. | HTTP 503, `status=unavailable`, `analysis_unavailable`. Omit `risk_level` and offer retry. |
+| T3b | Simulate no server response for five seconds. | The client displays unavailability and offers retry without a risk verdict. No HTTP status is assumed. |
+| T4a | As the owner, submit `POST /api/v1/history` with `consent=true` twice, first omitting `store_text`, then setting it to false. Use distinct synthetic markers in the body, URL host and query for each case. | Both requests return 201 and retain the assessment. Verify that no marker appears in either saved record, including `reasons_json` and `urls_json`, in logs, in the 201 bodies or in subsequent history list and detail responses. |
+| T4b | Repeat with fresh markers, `consent=true` and `store_text=true`. | The owner can retrieve the original text and URLs in the detail view. The list and logs contain no markers. A different authenticated user receives 404 for the same record. |
+
 ## 6. Execution records and review
 
 For each executed check record: case ID, date, tester, code commit, environment, input or anonymised fixture ID, expected outcome, actual outcome, pass/fail/blocked status, evidence and linked defect. A proposed plan must not contain pre-filled passing results.
