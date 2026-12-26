@@ -12,7 +12,7 @@ The application has not been implemented yet, so there are no installation instr
 
 ## Planned application
 
-Following the supervisor's recommendation, the intended focus is phishing email messages, with the approved project title unchanged. The report still contains SMS/smishing material; adaptation of the scope, data collection and evaluation to email is not yet complete.
+Following the supervisor's recommendation, the intended focus is phishing email messages, with the approved project title unchanged. Section 3 of the [report](docs/report.md) compares seven studies covering email and eight supporting studies. SMS research informs the methods. The planned pilot in section 10 uses Russian and Kazakh email. Collection and testing are pending.
 
 The current MVP design covers manual message entry, local URL parsing without opening links, risk explanations and optional check history. It does not include automatic access to private chats or SMS, call analysis or payment blocking.
 
@@ -30,9 +30,9 @@ Our supervisor is Azamat Galymzhanovich Serek, Associate Professor.
 ## Project materials
 
 - [Project report](docs/Diploma_Report_Working.pdf) and [editable text](docs/report.md)
-- [References](docs/references.json): 20 sources, including 8 scientific works
+- [References](docs/references.json): 27 sources, including 15 research works (one poster and one preprint)
 - [Architecture diagrams](diagrams/) with editable sources and PDF exports
-- [Interface specification and restored mockups](prototype/wireframes.md)
+- [Interface specification and revised mockups](prototype/wireframes.md)
 - [Evaluation plan](tests/verification_plan.md)
 - [Task list](management/tasks.csv), [management overview](management/README.md) and [contribution records](management/contributions.md)
 - [Actual board and task screenshots](management/YouTrack_Board_and_Tasks.pdf)

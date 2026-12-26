@@ -1,162 +1,265 @@
 [
   {
     "id": "1",
-    "author": "Cejas O. A., Guo Y., Tang Q.",
+    "author": "Akimat of Tselinograd District, Kazakhstan",
     "year": "2026",
-    "title": "Large-Scale Multilingual SMS Fraud Detection For Telecom Networks",
-    "type": "NLPAICS, scientific publication",
-    "url": "https://aclanthology.org/2026.nlpaics-1.7/"
+    "title": "«Закон и порядок» и защита цифровых прав граждан на уровне Конституции: в Казахстане число кибер-мошенничеств сократилось на 40%, потерпевшим возмещено 5,9 млрд теңге",
+    "type": "Official information on fraud",
+    "url": "https://www.gov.kz/org/aqmola-selinograd/press/news/details/1308837?lang=ru",
+    "publication": "Gov.kz, Oct. 12, 2026 (in Russian)",
+    "accessed": "2026-12-26"
   },
   {
     "id": "2",
-    "author": "Ali F. D. M. A. et al.",
-    "year": "2025",
-    "title": "MOZ-Smishing: A Benchmark Dataset for Detecting Mobile Money Frauds",
-    "type": "AfricaNLP, scientific publication",
-    "url": "https://aclanthology.org/2025.africanlp-1.23/"
+    "author": "O. Amaral Cejas, Y. Guo, and Q. Tang",
+    "year": "2026",
+    "title": "Large-Scale Multilingual SMS Fraud Detection For Telecom Networks",
+    "type": "NLPAICS, scientific publication",
+    "url": "https://aclanthology.org/2026.nlpaics-1.7/",
+    "publication": "in Proc. 2nd Int. Conf. Natural Language Processing and Artificial Intelligence for Cyber Security (NLPAICS), Alicante, Spain, 2026, pp. 64-73"
   },
   {
     "id": "3",
-    "author": "Timko D., Rahman M. L.",
-    "year": "2024",
-    "title": "Smishing Dataset I: Phishing SMS Dataset from Smishtank.com",
-    "type": "CODASPY, scientific publication; author version on arXiv",
-    "url": "https://arxiv.org/abs/2402.18430"
+    "author": "F. D. M. A. Ali, S. M. Saide, R. Sousa-Silva, and H. Lopes Cardoso",
+    "year": "2025",
+    "title": "MOZ-Smishing: A Benchmark Dataset for Detecting Mobile Money Frauds",
+    "type": "AfricaNLP, scientific publication",
+    "url": "https://aclanthology.org/2025.africanlp-1.23/",
+    "publication": "in Proc. 6th Workshop on African Natural Language Processing (AfricaNLP), Vienna, Austria, 2025, pp. 158-166",
+    "doi": "10.18653/v1/2025.africanlp-1.23"
   },
   {
     "id": "4",
-    "author": "Nahapetyan A. et al.",
-    "year": "2024",
-    "title": "On SMS Phishing Tactics and Infrastructure",
-    "type": "IEEE S&P, scientific publication; authors' materials",
-    "url": "https://github.com/wspr-ncsu/sms-phishing"
-  },
-  {
-    "id": "5",
-    "author": "Hosseinpour S., Das S.",
-    "year": "2025",
-    "title": "POSTER: A Multi-Signal Model for Detecting Evasive Smishing",
-    "type": "WiSec, scientific poster; author version on arXiv",
-    "url": "https://arxiv.org/abs/2505.18233"
-  },
-  {
-    "id": "6",
-    "author": "Islam M. R. et al.",
-    "year": "2024",
-    "title": "PhishGuard: A Convolutional Neural Network Based Model for Detecting Phishing URLs with Explainability Analysis",
-    "type": "Scientific preprint on arXiv",
-    "url": "https://arxiv.org/abs/2404.17960"
-  },
-  {
-    "id": "7",
-    "author": "Togmanov M. et al.",
+    "author": "M. Togmanov et al.",
     "year": "2025",
     "title": "KazMMLU: Evaluating Language Models on Kazakh, Russian, and Regional Knowledge of Kazakhstan",
     "type": "ACL, scientific publication",
-    "url": "https://aclanthology.org/2025.acl-long.701/"
+    "url": "https://aclanthology.org/2025.acl-long.701/",
+    "publication": "in Proc. 63rd Annual Meeting of the Association for Computational Linguistics, Vienna, Austria, vol. 1, 2025, pp. 14403-14416",
+    "doi": "10.18653/v1/2025.acl-long.701"
+  },
+  {
+    "id": "5",
+    "author": "Y. Radolda, R. Muratkhan, A. Shaikhanova, D. Satybaldina, and G. Abisheva",
+    "year": "2026",
+    "title": "A safety-constrained platform for multilingual phishing simulation and hybrid detection across mobile and email channels in English, Russian, and Kazakh",
+    "type": "Conference paper",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1877050926030097",
+    "publication": "Procedia Computer Science, vol. 290, pp. 101-108, 2026",
+    "doi": "10.1016/j.procs.2026.08.373"
+  },
+  {
+    "id": "6",
+    "author": "N. V. Boldyrikhin and E. A. Yadrets",
+    "year": "2025",
+    "title": "Detection of phishing emails using recurrent neural networks",
+    "type": "Journal article",
+    "url": "https://cyberrus.info/wp-content/uploads/2025/08/vokib-2025-4-st15-s134-141.pdf",
+    "publication": "Voprosy Kiberbezopasnosti, no. 4 (68), pp. 134-141, 2025 (in Russian)",
+    "doi": "10.21681/2311-3456-2025-4-134-141"
+  },
+  {
+    "id": "7",
+    "author": "M. A. Uddin, M. Mahiuddin, and I. H. Sarker",
+    "year": "2026",
+    "title": "An explainable transformer-based model for phishing email detection: A large language model approach",
+    "type": "Journal article",
+    "url": "https://www.sciencedirect.com/science/article/pii/S1389128626000733",
+    "publication": "Computer Networks, vol. 277, Art. no. 112061, Mar. 2026",
+    "doi": "10.1016/j.comnet.2026.112061"
   },
   {
     "id": "8",
-    "author": "Conneau A. et al.",
-    "year": "2020",
-    "title": "Unsupervised Cross-lingual Representation Learning at Scale",
-    "type": "ACL, foundational scientific publication",
-    "url": "https://aclanthology.org/2020.acl-main.747/"
+    "author": "B. Craven, M. Chano, and T. Hayajneh",
+    "year": "2026",
+    "title": "Reassessing Machine Learning for Phishing Email Detection: Data Leakage, Cross-Dataset Performance, and False Positives",
+    "type": "Journal article",
+    "url": "https://www.mdpi.com/1999-5903/18/12/653",
+    "publication": "Future Internet, vol. 18, no. 12, Art. no. 653, 2026",
+    "doi": "10.3390/fi18120653"
   },
   {
     "id": "9",
-    "author": "UCI Machine Learning Repository",
-    "year": "2012",
-    "title": "SMS Spam Collection",
-    "type": "Dataset",
-    "url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection"
+    "author": "R. Meléndez, M. Ptaszynski, and F. Masui",
+    "year": "2024",
+    "title": "Comparative Investigation of Traditional Machine-Learning Models and Transformer Models for Phishing Email Detection",
+    "type": "Journal article",
+    "url": "https://www.mdpi.com/2079-9292/13/24/4877",
+    "publication": "Electronics, vol. 13, no. 24, Art. no. 4877, 2024",
+    "doi": "10.3390/electronics13244877",
+    "data_url": "https://huggingface.co/datasets/renemel/compiled-phishing-dataset"
   },
   {
     "id": "10",
-    "author": "Government portal of the Republic of Kazakhstan",
+    "author": "L. M. Lopez Mamani and M. J. Ibarra-Cabrera",
     "year": "2026",
-    "title": "Law and order and protection of citizens' digital rights [translated title]",
-    "type": "Official information on fraud",
-    "url": "https://www.gov.kz/org/aqmola-selinograd/press/news/details/1308837?lang=ru"
+    "title": "Cross-Dataset Reliability Evaluation of Spanish Phishing-Email Detectors Under Distribution Shift",
+    "type": "Journal article",
+    "url": "https://www.mdpi.com/2624-800X/6/6/213",
+    "publication": "Journal of Cybersecurity and Privacy, vol. 6, no. 6, Art. no. 213, 2026",
+    "doi": "10.3390/jcp6060213"
   },
   {
     "id": "11",
-    "author": "Bitdefender",
-    "year": "n.d.",
-    "title": "Scamio",
-    "type": "Official product description",
-    "url": "https://www.bitdefender.com/en-sg/consumer/scamio"
+    "author": "G. Ho et al.",
+    "year": "2019",
+    "title": "Detecting and Characterizing Lateral Phishing at Scale",
+    "type": "Conference paper",
+    "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/ho",
+    "publication": "in Proc. 28th USENIX Security Symp., Santa Clara, CA, USA, 2019, pp. 1273-1290"
   },
   {
     "id": "12",
-    "author": "Norton",
-    "year": "n.d.",
-    "title": "FAQ: Norton Genie",
-    "type": "Official product support",
-    "url": "https://support.norton.com/sp/en/us/home/current/solutions/v20230717145233467"
+    "author": "D. Timko and M. L. Rahman",
+    "year": "2024",
+    "title": "Smishing Dataset I: Phishing SMS Dataset from Smishtank.com",
+    "type": "CODASPY, scientific publication; author version on arXiv",
+    "url": "https://arxiv.org/abs/2402.18430",
+    "publication": "in Proc. 14th ACM Conf. Data and Application Security and Privacy (CODASPY), Porto, Portugal, 2024, pp. 289-294",
+    "doi": "10.1145/3626232.3653282"
   },
   {
     "id": "13",
-    "author": "VirusTotal",
-    "year": "n.d.",
-    "title": "How it works; Private Scanning",
-    "type": "Official documentation",
-    "url": "https://docs.virustotal.com/docs/how-it-works"
+    "author": "A. Nahapetyan et al.",
+    "year": "2024",
+    "title": "On SMS Phishing Tactics and Infrastructure",
+    "type": "IEEE Symposium on Security and Privacy, conference paper",
+    "url": "https://bradreaves.net/publication/npc%2B24/npc%2B24.pdf",
+    "publication": "in Proc. IEEE Symp. Security and Privacy, San Francisco, CA, USA, 2024, pp. 1-16",
+    "doi": "10.1109/SP54263.2024.00169"
   },
   {
     "id": "14",
-    "author": "Google",
-    "year": "n.d.",
-    "title": "Safe Browsing",
-    "type": "Official documentation",
-    "url": "https://developers.google.com/safe-browsing"
+    "author": "S. Hosseinpour and S. Das",
+    "year": "2025",
+    "title": "POSTER: A Multi-Signal Model for Detecting Evasive Smishing",
+    "type": "WiSec, scientific poster; author version on arXiv",
+    "url": "https://arxiv.org/abs/2505.18233",
+    "publication": "in Proc. 18th ACM Conf. Security and Privacy in Wireless and Mobile Networks (WiSec), Arlington, VA, USA, 2025, pp. 292-293",
+    "doi": "10.1145/3734477.3736147"
   },
   {
     "id": "15",
+    "author": "M. R. Islam, M. M. Islam, M. S. Afrin, A. Antara, N. Tabassum, and A. Amin",
+    "year": "2024",
+    "title": "PhishGuard: A Convolutional Neural Network-Based Model for Detecting Phishing URLs with Explainability Analysis",
+    "type": "Scientific preprint on arXiv",
+    "url": "https://arxiv.org/abs/2404.17960",
+    "publication": "arXiv preprint, arXiv:2404.17960, 2024",
+    "doi": "10.48550/arXiv.2404.17960"
+  },
+  {
+    "id": "16",
+    "author": "A. Conneau et al.",
+    "year": "2020",
+    "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+    "type": "ACL, foundational scientific publication",
+    "url": "https://aclanthology.org/2020.acl-main.747/",
+    "publication": "in Proc. 58th Annual Meeting of the Association for Computational Linguistics, online, 2020, pp. 8440-8451",
+    "doi": "10.18653/v1/2020.acl-main.747"
+  },
+  {
+    "id": "17",
+    "author": "T. Almeida and J. Hidalgo",
+    "year": "2011",
+    "title": "SMS Spam Collection",
+    "type": "Dataset",
+    "url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+    "publication": "UCI Machine Learning Repository, dataset, 2011",
+    "doi": "10.24432/C5CC84"
+  },
+  {
+    "id": "18",
+    "author": "Bitdefender",
+    "year": "n.d.",
+    "title": "Bitdefender Scamio",
+    "type": "Official product description",
+    "url": "https://www.bitdefender.com/en-sg/consumer/scamio",
+    "accessed": "2026-12-26"
+  },
+  {
+    "id": "19",
+    "author": "Norton",
+    "year": "2025",
+    "title": "FAQ: Norton Genie",
+    "type": "Official product support",
+    "url": "https://support.norton.com/sp/en/us/home/current/solutions/v20230717145233467",
+    "publication": "Norton Support, Jun. 16, 2025",
+    "accessed": "2026-12-26"
+  },
+  {
+    "id": "20",
+    "author": "VirusTotal",
+    "year": "n.d.",
+    "title": "How it works",
+    "type": "Official documentation",
+    "url": "https://docs.virustotal.com/docs/how-it-works",
+    "additional_title": "Private Scanning",
+    "additional_url": "https://docs.virustotal.com/docs/private-scanning",
+    "accessed": "2026-12-26"
+  },
+  {
+    "id": "21",
+    "author": "Google",
+    "year": "n.d.",
+    "title": "Google Safe Browsing",
+    "type": "Official documentation",
+    "url": "https://developers.google.com/safe-browsing",
+    "accessed": "2026-12-26"
+  },
+  {
+    "id": "22",
     "author": "FastAPI",
     "year": "n.d.",
     "title": "Features",
     "type": "Official documentation",
-    "url": "https://fastapi.tiangolo.com/features/"
+    "url": "https://fastapi.tiangolo.com/features/",
+    "accessed": "2026-12-26"
   },
   {
-    "id": "16",
-    "author": "Express",
-    "year": "n.d.",
-    "title": "Express web framework",
-    "type": "Official documentation",
-    "url": "https://expressjs.com/"
-  },
-  {
-    "id": "17",
-    "author": "PostgreSQL",
-    "year": "n.d.",
-    "title": "JSON Types",
-    "type": "Official documentation",
-    "url": "https://www.postgresql.org/docs/current/datatype-json.html"
-  },
-  {
-    "id": "18",
-    "author": "Telegram",
-    "year": "n.d.",
-    "title": "Telegram Mini Apps",
-    "type": "Official documentation",
-    "url": "https://core.telegram.org/bots/webapps"
-  },
-  {
-    "id": "19",
+    "id": "23",
     "author": "scikit-learn",
     "year": "n.d.",
     "title": "Text feature extraction",
     "type": "Official documentation",
-    "url": "https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction"
+    "url": "https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction",
+    "accessed": "2026-12-26"
   },
   {
-    "id": "20",
+    "id": "24",
+    "author": "Express",
+    "year": "n.d.",
+    "title": "Express.js",
+    "type": "Official documentation",
+    "url": "https://expressjs.com/",
+    "accessed": "2026-12-26"
+  },
+  {
+    "id": "25",
     "author": "Microsoft",
     "year": "n.d.",
-    "title": "ASP.NET Core APIs overview",
+    "title": "APIs overview",
     "type": "Official documentation",
-    "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis?view=aspnetcore-10.0"
+    "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis?view=aspnetcore-10.0",
+    "publication": "Microsoft Learn, ASP.NET Core",
+    "accessed": "2026-12-26"
+  },
+  {
+    "id": "26",
+    "author": "PostgreSQL Global Development Group",
+    "year": "n.d.",
+    "title": "JSON Types",
+    "type": "Official documentation",
+    "url": "https://www.postgresql.org/docs/current/datatype-json.html",
+    "accessed": "2026-12-26"
+  },
+  {
+    "id": "27",
+    "author": "Telegram",
+    "year": "n.d.",
+    "title": "Telegram Mini Apps",
+    "type": "Official documentation",
+    "url": "https://core.telegram.org/bots/webapps",
+    "accessed": "2026-12-26"
   }
 ]
