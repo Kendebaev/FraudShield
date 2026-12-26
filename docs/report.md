@@ -206,10 +206,10 @@ Must means required for the MVP; Should indicates the next priority. The require
 | --- | --- | --- | --- |
 | FR1 | Must | RU/KZ text input, 1-5000 characters | Reject empty and over-limit input; accept valid Unicode strings. |
 | FR2 | Must | Extract and parse links | Extract all URLs in the control set without automatically visiting or downloading sites. |
-| FR3 | Must | Analysis result | Return risk_level, reasons, model_version and status. A failure returns status=unavailable, without a green result. |
+| FR3 | Must | Analysis result | Success returns status=completed, risk_level, reasons and model_version. Use status=error for 4xx and status=unavailable for 5xx. Omit risk_level on errors. |
 | FR4 | Must | Understandable explanation | Each detected signal has an explanation and advice; absence of signals is not a safety guarantee. |
 | FR5 | Must | RU/KZ interface selection | Display input controls, results, errors and guidance in the selected language; do not silently translate the original text. |
-| FR6 | Must | History with explicit consent | Do not store text by default. Consented records are available only to their owner. |
+| FR6 | Must | History with explicit consent | Saving requires owner consent. By default, exclude message text and URLs from all saved fields, including explanations. Only the owner can access history. |
 | FR7 | Must | Delete a saved check | The owner can delete a record; subsequent reads return 404; prohibit access by other users. |
 | FR8 | Should | Result feedback | Only the signed-in owner can submit feedback on a saved check. Keep feedback separate from expert labels and out of automatic training. |
 | FR9 | Must | Analysis version tracking | Saved results include algorithm version, timestamp and response schema version. |
@@ -283,7 +283,7 @@ Version 1, recorded on 25 December 2026 (DIP-4). This is a design, not an implem
 | Endpoint | Request | Success response |
 | --- | --- | --- |
 | POST /checks/analyze | text: 1-5000 characters, required. language: ru, kk or auto; default auto. | 200: request_id, status=completed, risk_level, language, reasons[], urls[], model_version, schema_version, processing_ms. Nothing is stored. |
-| POST /history (sign-in) | text and language as above. consent: must be true. store_text: true or false; default false. | 201: saved record with id, created_at, retention_until and the result fields. |
+| POST /history (sign-in) | text and language as above. consent: must be true. store_text: true or false; default false. | 201: saved record with id, created_at, retention_until and result fields. Include text and urls[] only with store_text=true. |
 | GET /history (sign-in) | limit: 1-50, default 20. offset: default 0. | 200: items[] and total; only the owner's records, newest first, without message text or URLs. |
 | GET /history/{id} (sign-in) | Record id in the path. | 200: one saved record; text and urls[] only if store_text was true. |
 | DELETE /history/{id} (sign-in) | Record id in the path. | 204 without a body. Later reads return 404. |
@@ -295,7 +295,7 @@ Version 1, recorded on 25 December 2026 (DIP-4). This is a design, not an implem
 - risk_level: high, suspicious or low_signal. The API returns no probability because calibration has not been validated.
 - reasons[]: code, description and advice. Description and advice contain both ru and kk text, so changing the interface language does not require another check. For low_signal the list may be empty.
 - urls[]: raw, host and flags[]. Flags are missing_scheme, idn, ip_address, userinfo and malformed; host is null for a malformed address. The service never opens a link.
-- POST /history analyses the text again on the server and saves that result. An anonymous result is not kept on the server, and a result sent back by the client could have been altered.
+- POST /history recomputes the result to prevent client edits. When store_text is false or omitted, exclude text and URLs from all saved fields and the 201 response. Explain each signal without quoting the input.
 - retention_until uses the provisional 30-day period from section 7.
 
 ## Error model
