@@ -1,6 +1,6 @@
 # Building the project report
 
-The PDF is generated from docs/report.md, the three PDF exports in diagrams/, and prototype/mockups.png. The restored mockup's editable vector source is prototype/mockups.svg. Keep the PNG and SVG consistent when revising the design.
+The PDF is generated from docs/report.md, the three PDF exports in diagrams/, and prototype/mockups.png. The revised mockups’ editable vector source is prototype/mockups.svg. Keep the PNG and SVG consistent when revising the design.
 
 ## Dependencies and command
 
