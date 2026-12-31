@@ -4,10 +4,13 @@ The PDF is generated from docs/report.md, the three PDF exports in diagrams/, an
 
 ## Dependencies and command
 
-Use Python 3.9 or newer in an isolated environment. Install the dependencies listed in report-requirements.txt, then run the builder from any working directory:
+Use Python 3.9 or newer in an isolated environment. Install the dependencies listed in report-requirements.txt, then run the builder from the repository root:
 
     python -m pip install -r docs/report-requirements.txt
+    python diagrams/export.py
     python docs/build_report.py
+
+The diagram exporter reads the two Mermaid graphs and the PlantUML use case diagram. It typesets their labels and connections in fixed layouts with ReportLab. These print layouts differ from automatic Mermaid and PlantUML layouts. When changing nodes, connectors or notation, update diagrams/export.py as well. It rejects unexpected lines, unused nodes and edges, and overlong labels.
 
 The builder writes docs/Diploma_Report_Working.pdf. It uses Arial on macOS or DejaVu Sans on Linux. Set REPORT_FONT_DIR to a directory containing DejaVuSans.ttf and DejaVuSans-Bold.ttf if neither location is available. Fonts are embedded; pagination can vary between font families.
 
