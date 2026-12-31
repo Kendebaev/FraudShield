@@ -1,5 +1,12 @@
 flowchart LR
- U[RU/KZ user] -->|Text| S[Message checking system]
- S -->|Risk and explanation| U
- T[Team] -->|Corpus and versions| S
- S -.->|URL only, optional| R[External reputation service]
+    U["Email user<br/>No sign-in needed"]
+    H["Signed-in owner"]
+    S["FraudShield<br/>RU/KZ web application<br/>and analysis service"]
+    T["Project team<br/>Offline evaluation"]
+    I["Google<br/>OpenID Connect"]
+    S <-->|Optional sign-in| I
+    U -->|Pasted email| S
+    S -->|Result or error| U
+    H -->|History or feedback| S
+    S -->|Records or status| H
+    T -->|Versioned model| S

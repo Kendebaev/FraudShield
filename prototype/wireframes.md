@@ -16,7 +16,9 @@ Show a text risk category, specific indicators, advice and a new-check button. C
 Explain that the service could not assess the email and offer Retry. Never present a failure as a safe result.
 
 ## History and feedback
-Saving requires sign-in and explicit consent. Show only the owner's records, dates, results, details and deletion controls. Confirm deletion. The provisional 30-day retention period requires approval.
+Checking requires no sign-in. Offer Google sign-in when the user chooses history or saving. Cancelling sign-in leaves the anonymous result available. Signing in never saves a check automatically.
+
+Ask for explicit consent to save each result. Provide a separate unchecked option to store the original email and URLs. Explain the 30-day lifetime and display the exact expiry date returned by the server. Show only active records owned by the signed-in user. Explain in the deletion confirmation that the check and all linked feedback, including comments, will be deleted together. Expiry has the same effect. Signing out ends the session and clears the history view.
 
 Offer feedback only on the signed-in user's own saved check. Submit the saved record ID as check_id. An anonymous check has no saved record ID. Feedback must leave reference labels unchanged.
 

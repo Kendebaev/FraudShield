@@ -16,7 +16,7 @@ Following the supervisor's recommendation, the intended focus is phishing email 
 
 The current MVP design covers manual message entry, local URL parsing without opening links, risk explanations and optional check history. It does not include automatic access to private chats or SMS, call analysis or payment blocking.
 
-Our chosen stack is React, one FastAPI service for the API and analysis, and PostgreSQL (DIP-4, report section 5). A Telegram Mini App is planned as a wrapper after the web version. The API contract and error model are in report section 8. The sign-in method for optional history is still open.
+Our chosen stack is React, one FastAPI service for the API and analysis, and PostgreSQL (DIP-4, report section 5). A Telegram Mini App is planned as a wrapper after the web version. The API contract and error model are in report section 8. Users can check email anonymously. Saving requires Google sign-in (OpenID Connect over OAuth 2.0) and explicit consent. A saved check expires after 30 days. Earlier deletion or automatic expiry removes the check and its linked feedback together. See the [team decisions](evidence/architecture_review.md#team-decisions-on-optional-history).
 
 ## Team
 
@@ -30,7 +30,9 @@ Our supervisor is Azamat Galymzhanovich Serek, Associate Professor.
 ## Project materials
 
 - [Project report](docs/Diploma_Report_Working.pdf) and [editable text](docs/report.md)
-- [References](docs/references.json): 27 sources, including 15 research works (one poster and one preprint)
+- [References](docs/references.json): 28 numbered entries, including 15 research works (one poster and one preprint)
+- [Product comparison evidence](evidence/system_comparison.md) for four systems and eight criteria (DIP-5)
+- [Requirements, API and verification mapping](evidence/architecture_review.md) for FR1–10 and NFR1–7 (DIP-6)
 - [Architecture diagrams](diagrams/) with editable sources and PDF exports
 - [Interface specification and revised mockups](prototype/wireframes.md)
 - [Evaluation plan](tests/verification_plan.md)

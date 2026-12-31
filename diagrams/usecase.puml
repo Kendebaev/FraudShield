@@ -1,16 +1,18 @@
 @startuml
 left to right direction
-actor "User" as U
-rectangle "Message checking system" {
- usecase "UC1 Check text and URLs" as C
- usecase "UC2 Read explanation" as E
- usecase "UC3 Save with consent" as S
- usecase "UC4 View and delete history" as H
+actor "Web user" as U
+actor "Signed-in owner" as O
+rectangle "FraudShield" {
+    usecase "UC1  Check a pasted email" as C
+    usecase "UC2  Read the explanation and advice" as E
+    usecase "UC3  Save with consent for 30 days" as S
+    usecase "UC4  View or delete own checks with their feedback" as H
+    usecase "UC5  Give feedback on own saved check (optional)" as F
 }
-U --> C
-U --> E
-U --> S
-U --> H
-note right of S: Sign-in and explicit consent required
-note right of H: Own records only
+O --|> U
+U -- C
+U -- E
+O -- S
+O -- H
+O -- F
 @enduml

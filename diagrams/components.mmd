@@ -1,6 +1,14 @@
 flowchart LR
- C[React web / Telegram wrapper] -->|HTTPS JSON| A[FastAPI service: user API]
- A -->|Module call| M[Analyser module]
- A -->|Opt-in history| D[(PostgreSQL)]
- M --> T[Text classifier / rules]
- M --> U[Local URL structure analysis]
+    W["React web client<br/>RU/KZ interface"]
+    subgraph P["One FastAPI service"]
+        A["API routes<br/>Validate input and<br/>format responses"]
+        M["Analyser module<br/>Text signals and local<br/>URL parsing"]
+        G["History and access<br/>Google ID token, session,<br/>owner and consent"]
+        X["Expiry task<br/>30-day limit"]
+        X -->|Purge| G
+        A <-->|Check or save| M
+        A <-->|Login and history| G
+    end
+    D[("PostgreSQL<br/>Users, checks<br/>and feedback")]
+    W <-->|HTTPS / JSON| A
+    G <-->|Owner data| D

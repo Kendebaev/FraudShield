@@ -6,7 +6,7 @@ First probationary period | Revised working report
 
 Software Engineering
 
-Updated 26 December 2026
+Updated 31 December 2026
 
 Team:
 
@@ -60,7 +60,7 @@ Official Kazakhstan materials describe phishing, fake websites and messenger fra
 | E2 | Local data matters for evaluation | Supported by research [2]–[4]; applicability to our corpus must be evaluated. |
 | H1 | Users will manually paste messages | **Partially validated (5/5):** willing to paste suspicious text if no PII/NDA is stored; mobile text selection in long HTML emails/images causes friction. |
 | H2 | An explanation is more useful than colour alone | **Validated (5/5):** all participants rejected colour-only verdicts and requested plain-language reasons + concrete advice (with colour as a supplementary cue). |
-| H3 | Telegram is preferable to a separate app | **Validated (5/5):** all participants preferred a Telegram Mini App over opening a separate browser; retain Mini App (`FR10`) alongside the web SPA. |
+| H3 | Telegram is preferable to a separate app | **Validated (5/5):** all participants preferred a Telegram Mini App over opening a separate browser; plan a Mini App wrapper (`FR10`) after the web version. |
 | H4 | Most users need check history | **Refuted (0/5):** none wanted saved history or were willing to register for it; keep anonymous checking as the zero-login default and history strictly opt-in (`FR6`). |
 
 ## User discussion findings (DIP-2)
@@ -138,9 +138,9 @@ How do structural features of visible URLs affect phishing recall and false alar
 | Question | Planned comparison | Evidence to report |
 | --- | --- | --- |
 | RQ1. How does detection vary by language? | Evaluate every model separately on Russian and Kazakh emails. | Counts, recall, false-positive rate (FPR), precision and F1 with uncertainty for each language. |
-| RQ2. What do visible URLs add? | Hold the text encoder and partitions fixed. Compare text alone, URL features alone and both together. | Paired change in F1, recall and FPR. Measure URL retention where the original is available. |
+| RQ2. What do visible URLs add? | Compare three B1 variants on the same emails using masked text, URL features, and both together. | Paired change in F1, recall and FPR. Measure URL retention where the original is available. |
 | RQ3. How well does detection transfer? | Hold out campaigns. If enough data exist, reserve an additional source or later period for a separate test. | Results by campaign and source with sample sizes. Identify any comparison that coverage prevents. |
-| RQ4. What is the cost of higher recall? | Compare rules, TF-IDF and the multilingual encoder at thresholds selected on validation data. | Missed attacks, false alarms and end-to-end response time under the same load. |
+| RQ4. What is the cost of higher recall? | Compare B0 and B1 at thresholds selected on validation data. Include B2 if available. | Missed attacks, false alarms and end-to-end response time under the same load. |
 
 In a separate usability check, ask participants to explain one warning and choose a safe next step. Completing the mockup flow alone cannot establish that participants understood a model explanation.
 
@@ -155,29 +155,33 @@ In a separate usability check, ask participants to explain one warning and choos
 
 # 4 Comparison of existing systems
 
-Four systems are compared against eight common criteria using official descriptions [18]–[21], checked on 20 October 2026. "Not verified" means no supporting evidence was found in the reviewed source; it does not establish that a feature is absent. Products have not yet been tested on a local corpus.
+Scamio and Norton Genie assess content submitted by a user. VirusTotal and Google Safe Browsing are compared here only for the URL part of a check. We reviewed vendor documentation [18]–[21] on 31 December 2026. No samples were submitted. "Unverified" means the cited pages do not establish a capability or a performance result. "Outside scope" refers to the particular URL interface reviewed.
 
 | Criterion | Scamio [18] | Norton Genie [19] | VirusTotal [20] | Safe Browsing [21] |
 | --- | --- | --- | --- | --- |
-| Full message text | Yes | Yes | Not the service's primary input | No; URL-focused service |
-| URL | Yes | Yes | Yes | Yes |
-| Image / screenshot | Yes | Yes | Not verified for message explanation | Not applicable to text analysis |
-| User explanation | Analysis and advice described | Yes; explains indicators | Engine and reputation reports | URL threat status |
-| RU/KZ quality on local scams | Not verified | Not verified | Not verified | Does not assess text meaning |
-| API for our application | Not verified | Not verified | API available; verify terms | API available; usage restrictions |
-| Local processing deployment | Not verified | Not verified | Cloud service | Cloud checking |
-| Comparison role | Direct functional alternative | Direct functional alternative | URL-component alternative | URL-component alternative |
+| 1. Email text | Accepts a message or email | Accepts pasted email text | Outside scope | Outside scope |
+| 2. Links | Accepts a link in chat | Checks a website | Scans a submitted URL | Looks for known threats associated with a URL |
+| 3. Screenshot of a message | Accepts images | Accepts screenshots | Outside scope | Outside scope |
+| 4. Explanation | Assessment and prevention tips | Reasons and next steps, including uncertain cases | Scanner labels and reports | Threat matches by type |
+| 5. Measured RU/KZ email quality | Unverified | Unverified | Outside scope | Outside scope |
+| 6. Integration API | Unverified | Unverified | Public API with quotas and use restrictions | Non-commercial API |
+| 7. Processing location | Local deployment unverified | Local deployment unverified | Hosted scan. Local deployment unverified | v5 supports local lists and remote lookups |
+| 8. Data handling | Chat submissions. Automated processing data kept up to 2 months | Original submissions kept 30 days. Processed text kept 1 year | Standard reports shared with community. Private Scanning is separate | Search sends URLs or hash prefixes, depending on method |
 
-## Rationale for building FraudShield
+Bitdefender counts the two months from submission. Support requests and third-party chats can have different terms [18]. Norton distinguishes original emails and images from text it processes to remove personal data. Separate rules apply to threat indicators [19].
 
-Scamio and Genie already address similar user needs. The diploma focuses on engineering and evaluating an independently developed system with a controlled corpus, RU/KZ scenarios, an explicit storage policy and reproducible baselines. Any accuracy, language or privacy advantage must be demonstrated.
+## What this means for FraudShield
 
-Before integrating external URL services, verify pricing, terms, data transfers and API restrictions. The MVP can analyse URL structure locally without sending message text to third parties. Absence from a reputation database does not establish safety.
+Consider two emails that link to the same legitimate website. One requests a reply with a verification code and the other announces new opening hours. A lookup of the identical URL cannot distinguish those requests. A message may also contain no URL at all. The planned comparison in section 10 tests the contribution of URL structure against a text-only baseline.
+
+Norton lists five languages in which Genie performs best [19]. Neither Russian nor Kazakh appears on that list. This leaves accuracy on local email unknown. The project makes no claim of better detection, language coverage or privacy.
+
+The MVP parses links on the FraudShield server without opening them or sending them to a reputation provider. This avoids sharing a personalised URL with another service but gives up live reputation information. A lack of indicators cannot establish safety.
 
 
 # 5 Technology selection
 
-These are the technology decisions for the MVP, recorded on 25 December 2026 (DIP-4). Nothing has been implemented or measured yet, and A. N. Amirkhanov's review of this section is not recorded yet. The reconsideration criteria below state when a decision should be reopened.
+The team selected the MVP stack on 25 December 2026 (DIP-4) and agreed how optional history will work on 31 December (DIP-6). Implementation and measurement are pending.
 
 | Decision | Alternatives | Choice and rationale |
 | --- | --- | --- |
@@ -193,9 +197,9 @@ The earlier draft proposed two services, Express for the user API and FastAPI fo
 
 Move the analyser into its own service if load tests (T5) show that it prevents the API from meeting NFR1 or NFR2, or if encoder B2 needs different hardware. The analyser therefore stays a separate module with one entry point: text and language in, result out. Also assess reproducible builds, cost and the ability to keep private text out of external services. Next.js is optional: SEO and server rendering are not primary requirements for the checking form.
 
-## Open decision
+## Sign-in for optional history
 
-The sign-in method for history (FR6) is not chosen. It must be agreed before the history endpoints are implemented. Anonymous checking does not depend on it.
+The team selected Google sign-in using OpenID Connect over OAuth 2.0 [28]. The application requests identity only. It never requests mailbox access or sends email content to Google. A user can still check an email if sign-in fails. Signing in alone saves nothing.
 
 
 # 6 Functional requirements
@@ -204,13 +208,13 @@ Must means required for the MVP; Should indicates the next priority. The require
 
 | ID | Priority | Requirement | Acceptance criterion |
 | --- | --- | --- | --- |
-| FR1 | Must | RU/KZ text input, 1-5000 characters | Reject empty and over-limit input; accept valid Unicode strings. |
+| FR1 | Must | RU/KZ text input, 1-5000 characters | Count Unicode code points before normalisation. Reject empty, whitespace-only and over-limit input. No sign-in required. |
 | FR2 | Must | Extract and parse links | Extract all URLs in the control set without automatically visiting or downloading sites. |
 | FR3 | Must | Analysis result | Success returns status=completed, risk_level, reasons and model_version. Use status=error for 4xx and status=unavailable for 5xx. Omit risk_level on errors. |
 | FR4 | Must | Understandable explanation | Each detected signal has an explanation and advice; absence of signals is not a safety guarantee. |
-| FR5 | Must | RU/KZ interface selection | Display input controls, results, errors and guidance in the selected language; do not silently translate the original text. |
-| FR6 | Must | History with explicit consent | Saving requires owner consent. By default, exclude message text and URLs from all saved fields, including explanations. Only the owner can access history. |
-| FR7 | Must | Delete a saved check | The owner can delete a record; subsequent reads return 404; prohibit access by other users. |
+| FR5 | Must | RU/KZ interface selection | Use a supported browser or wrapper locale on first launch. Allow switching all controls, results and errors between ru and kk. Preserve the original text. |
+| FR6 | Must | History with explicit consent | Require a session based on Google sign-in and consent=true. Only the owner may access history. Omit text and URLs from all fields, including reasons, unless store_text=true. |
+| FR7 | Must | Delete or expire a saved check | Delete after 30 days or earlier at the owner’s request. Remove linked feedback in the same transaction. Return 404 on later reads or access by another user. |
 | FR8 | Should | Result feedback | Only the signed-in owner can submit feedback on a saved check. Keep feedback separate from expert labels and out of automatic training. |
 | FR9 | Must | Analysis version tracking | Saved results include algorithm version, timestamp and response schema version. |
 | FR10 | Should | Telegram wrapper | If enabled, verify initData signatures server-side; reject forged or expired data. |
@@ -221,8 +225,8 @@ Must means required for the MVP; Should indicates the next priority. The require
 | ID | Priority | Measure | Conditions and acceptance |
 | --- | --- | --- | --- |
 | NFR1 | Must | Local analysis p95 ≤ 2 s | 1000 requests after warm-up, 10 concurrent clients, 100-2000 characters; record CPU/RAM and versions. Not measured yet. |
-| NFR2 | Must | Timeout ≤ 5 s | After timeout, display unavailability and retry; never substitute a safe result. |
-| NFR3 | Must | Data minimisation | Do not store raw text without consent or write it to logs. Inspect logs and database using control strings. |
+| NFR2 | Must | Timeout ≤ 5 s | Limit analysis to 4 s on the server. At 5 s the client stops waiting. Show unavailability and offer retry without a risk verdict. |
+| NFR3 | Must | Data minimisation | No history on analysis. No raw text or URLs in logs. Test stored fields, logs and responses with unique markers and both content consent settings. |
 | NFR4 | Must | User isolation | Reject API reads/deletions of another user's history; keep secrets outside the repository. |
 | NFR5 | Must | Reproducibility | Clean installation from lock files and README test commands; record model versions and split manifest. |
 | NFR6 | Must | Quality by language | Report precision, recall, F1 and confusion matrices separately for RU and KZ; identify mixed-language messages. |
@@ -237,75 +241,90 @@ Internal categories are high, suspicious and low_signal. User-facing labels are 
 
 ## System context
 
-Users submit text manually and receive an assessment. The team manages corpus and model versions. External URL reputation checks are optional; the default analysis does not visit links. The architecture requires no access to private chats or SMS.
+A user copies an email into the web form. FraudShield receives only the pasted content, including any sender or subject lines the user included. It has no access to the inbox, attachments or private chats. Local analysis runs on the FraudShield server. The browser sends the input over HTTPS.
 
-[System context diagram](../diagrams/context.pdf); editable source: [context.mmd](../diagrams/context.mmd).
+Only users who choose to sign in interact with Google. They can then save individual results with consent, view history and delete saved checks. A Google account is optional for analysis.
+
+The context diagram is available as `diagrams/context.mmd` and `diagrams/context.pdf`.
 
 ## Main flow UC1
 
-The user pastes a message → the interface checks length → the API validates the request → the analyser normalises text and extracts URLs → signals are combined → an explanation is returned → the interface displays the result. Saving requires consent and an authenticated owner. A timeout produces an availability error.
+The client checks length and sends the text to POST /checks/analyze. The server validates the original input, normalises it for analysis and extracts visible URLs. The analyser combines text and URL signals without fetching a page or contacting a reputation provider. The client displays reasons and advice in the selected language.
+
+A completed check creates no history. If the analyser fails or exceeds 4 s, the API returns 503. If the client receives no response within 5 s, it offers retry without a verdict. Neither failure produces a low_signal result.
+
+## Evaluation boundary
+
+The team will evaluate versioned models on a separate corpus cleared for research use. Only a selected model or rule set enters the service. Anonymous submissions, saved checks and user feedback do not feed the training corpus automatically.
 
 
 # 7 Use case diagram
 
-[Use case diagram](../diagrams/usecase.pdf); editable source: [usecase.puml](../diagrams/usecase.puml).
+The use cases are available as `diagrams/usecase.puml` and `diagrams/usecase.pdf`.
 
 | Use case | Precondition | Success / exception |
 | --- | --- | --- |
-| UC1 Check | Text within length limits | FR1-3. A result or explicit error without a safety assessment. |
-| UC2 Explanation | Completed analysis | FR4-5. The user sees indicators and next steps. |
-| UC3 Save | Sign-in and explicit consent | FR6, FR9. The record belongs to the current user. |
-| UC4 History and deletion | Signed-in user | FR7. Other users' records are inaccessible; deleted records cannot be read. |
+| UC1 Check | Pasted email, 1–5,000 characters. No account required. | FR1–3. Return an assessment or an error without a verdict. |
+| UC2 Explanation | A completed check | FR4–5. Show indicators and advice in RU or KZ. Explain the limits of low_signal. |
+| UC3 Save | Google sign-in and consent=true | FR6, FR9. Recompute and save the result for 30 days. Storing the original content requires separate consent. |
+| UC4 Manage history | Signed in | FR6–7. List, read or delete own checks. Deletion removes linked feedback. Expired, deleted or foreign records return 404. |
+| UC5 Give feedback | Signed in, own saved check | FR8 (Should). Store a verdict separately from expert labels. Reject a missing session with 401 and an inaccessible check with 404. |
 
-Users can check email without signing in. To submit feedback (FR8), users must sign in and select a check saved in their own history. Telegram authentication (FR10) applies only when the wrapper is enabled.
+A signed-in owner can also use UC1 and UC2 without saving anything. Valid Telegram launch data (FR10) do not grant access to history. The wrapper requires the same Google sign-in for saved checks as the web client.
 
 
 # 7 Components and data
 
-[Component diagram](../diagrams/components.pdf); editable source: [components.mmd](../diagrams/components.mmd).
+The component diagram is available as `diagrams/components.mmd` and `diagrams/components.pdf`.
 
 | Entity | Purpose and main fields |
 | --- | --- |
-| User | id, auth_provider, provider_subject; avoid unnecessary profile data. |
-| Check | id, user_id, created_at, language, risk_level, reasons_json, urls_json, model_version, schema_version, retention_until; store text and URLs only with separate consent. |
-| Feedback | id, check_id, user_id, verdict, comment; keep user opinions separate from expert labels. |
-| DatasetItem | id, sanitized_text, language, label, source, source_date, consent_or_license, campaign_group, split, annotation_version. |
+| User | id, auth_provider and provider_subject. Identify a Google account by its verified sub claim [28]. |
+| Check | id, user_id, created_at, language, risk_level, reasons_json, model_version, schema_version, retention_until, store_text. Only store text and urls_json with separate consent. |
+| Feedback | id, check_id, user_id, created_at, verdict and optional comment. Deleting the parent check removes all linked feedback. |
+| DatasetItem | Offline only. Track sanitised text, id, language, label, source and date, consent or licence, campaign group, split and annotation version. |
 
-Anonymous checks do not create database history. A retention period must be explicit; the provisional proposal is 30 days for opt-in history with immediate deletion available. Agree this period with the team and supervisor before implementation.
+One FastAPI service calls the analyser directly. Only protected routes use the owner’s session for history and feedback. POST /history repeats analysis before writing. If the result changes, the client must show the saved result. History lists never include the message or its URLs.
+
+## History lifecycle
+
+FastAPI verifies the Google ID token before issuing its own session [28]. Saving starts a 30-day period. Reading a record or adding feedback does not extend it. At expiry the API hides the record and rejects further access. A scheduled task deletes expired checks. Both expiry and owner deletion use the same PostgreSQL cascade to remove feedback, including comments.
 
 
 # 8 Contracts and traceability
 
 ## API contract
 
-Version 1, recorded on 25 December 2026 (DIP-4). This is a design, not an implemented API. All paths start with /api/v1. Requests and responses use JSON in UTF-8 over HTTPS. Endpoints marked "sign-in" require a session token in the Authorization header; checking a message never does.
+Proposed /api/v1 contract, revised 31 December 2026. Use UTF-8 JSON over HTTPS. Routes marked “sign-in” require a FraudShield bearer token in the Authorization header.
 
 | Endpoint | Request | Success response |
 | --- | --- | --- |
-| POST /checks/analyze | text: 1-5000 characters, required. language: ru, kk or auto; default auto. | 200: request_id, status=completed, risk_level, language, reasons[], urls[], model_version, schema_version, processing_ms. Nothing is stored. |
+| POST /auth/google | Google ID token in credential. Verify at the server [28]. | 200: session_token and expires_at. No check is saved. |
+| DELETE /auth/session (sign-in) | Current session. | 204: invalidate the session. |
+| POST /checks/analyze | text: 1–5000 characters. language: ru, kk or auto (default). | 200: request_id, status=completed, risk_level, language, reasons[], urls[], model_version, schema_version, processing_ms. Nothing is stored. |
 | POST /history (sign-in) | text and language as above. consent: must be true. store_text: true or false; default false. | 201: saved record with id, created_at, retention_until and result fields. Include text and urls[] only with store_text=true. |
 | GET /history (sign-in) | limit: 1-50, default 20. offset: default 0. | 200: items[] and total; only the owner's records, newest first, without message text or URLs. |
 | GET /history/{id} (sign-in) | Record id in the path. | 200: one saved record; text and urls[] only if store_text was true. |
-| DELETE /history/{id} (sign-in) | Record id in the path. | 204 without a body. Later reads return 404. |
+| DELETE /history/{id} (sign-in) | Record id in the path. | 204 after deleting the check and its feedback. Later reads return 404. |
 | POST /feedback (sign-in) | check_id: own saved record. verdict: correct, incorrect or unsure. comment: optional, up to 500 characters. | 201: id, created_at. Does not change the reference label. |
 
 ## Field rules
 
-- text: the pasted message, including any subject or sender lines the user copied. Length is counted in Unicode code points before normalisation. Text containing only whitespace counts as empty.
-- risk_level: high, suspicious or low_signal. The API returns no probability because calibration has not been validated.
-- reasons[]: code, description and advice. Description and advice contain both ru and kk text, so changing the interface language does not require another check. For low_signal the list may be empty.
+- Count text in Unicode code points before normalisation. Reject whitespace-only input.
+- risk_level is high, suspicious or low_signal. Do not return uncalibrated probabilities.
+- reasons[] has a code, description and advice in ru and kk. It may be empty for low_signal.
 - urls[]: raw, host and flags[]. Flags are missing_scheme, idn, ip_address, userinfo and malformed; host is null for a malformed address. The service never opens a link.
-- POST /history recomputes the result to prevent client edits. When store_text is false or omitted, exclude text and URLs from all saved fields and the 201 response. Explain each signal without quoting the input.
-- retention_until uses the provisional 30-day period from section 7.
+- POST /history recomputes the result. Missing or false consent returns 422 invalid_input (field consent, rule consent_required). Unless store_text=true, omit text and URLs from saved fields, reasons and the 201 response.
+- retention_until = created_at + 30 days in UTC. Exclude expired checks from list items and totals.
 
 ## Error model
 
-Every error has the same body: request_id, status and error. The error object contains code, message and, for invalid input, fields[] with name and rule. Status is "unavailable" for 5xx responses and "error" for the rest. An error never contains risk_level, and neither the response nor the log repeats the submitted text. The client shows its own RU/KZ wording for each code.
+Errors contain request_id, status and error. The error object has code, message and, for invalid input, fields[] with name and rule. Use unavailable for 5xx and error for 4xx. Omit risk_level. Keep input out of error bodies and logs. The client displays each code in RU or KZ.
 
 | HTTP status and code | When | What the client does |
 | --- | --- | --- |
-| 401 not_authenticated | A sign-in endpoint is called without a valid session. | Offers sign-in; checking stays available. |
-| 404 not_found | The record does not exist, was deleted or belongs to another user. The three cases look identical, so other users' records are not revealed. | Says the record is not available and refreshes the list. |
+| 401 not_authenticated | Google sign-in fails verification or a protected request lacks a valid session. | Offers sign-in; checking stays available. |
+| 404 not_found | Treat missing, expired, deleted and other users’ records identically, including for feedback. | Says the record is not available and refreshes the list. |
 | 413 payload_too_large | The request body exceeds 64 KB. | Asks the user to shorten the text. |
 | 422 invalid_input | Rules: missing, empty, too_long, unsupported_value, consent_required or malformed_json. | Marks the field and keeps the entered text. |
 | 429 rate_limited | Too many requests. The Retry-After header gives the wait in seconds; the limit is a configuration value. | Shows the wait and keeps the text. |
@@ -322,13 +341,14 @@ New optional fields may be added within version 1. Removing or renaming a field,
 
 | Requirement | Component | Verification |
 | --- | --- | --- |
-| FR1, FR5 | Web + API | T1: empty input, length boundaries, Unicode, language switching. |
-| FR2 | URL analyzer | T2: scheme-less URLs, IDN, IP, userinfo and malformed addresses; no network requests. |
-| FR3, FR4, FR9 | Analyzer + UI | T3: response schema, version, reasons and service failure. |
-| FR6, FR7, FR8, NFR3-4 | Auth + API + PostgreSQL | T4 covers consent, owner-only history and feedback, deletion and log privacy. |
-| NFR1-2 | API + Analyzer | T5: load and timeout on documented hardware. |
-| NFR6 | Data pipeline + evaluator | T6: fixed split; metrics by RU/KZ and class. |
-| NFR7 | Web prototype | T7: tasks with 5 users and an error record. |
+| FR1, FR5 | Web + API | T1 checks blank input, length limits, Unicode and language switching. |
+| FR2 | URL analyser | T2 checks URL parsing, malformed input and the absence of network requests. |
+| FR3, FR4 | Analyser + UI | T3 covers response fields, reasons and service failure. |
+| FR6–9, NFR3–4 | API + PostgreSQL | T4 covers login, consent, versions, ownership, expiry, feedback deletion and log privacy. |
+| NFR1-2 | API + analyser | T5 measures load and timeout on documented hardware. |
+| NFR5–6 | Build + offline evaluation | T6 covers clean setup, fixed split and metrics by language and class. |
+| NFR7 | Web interface | T7 records five unassisted attempts and errors. |
+| FR10 | Optional wrapper + API | T8 checks launch data on the server if enabled. |
 
 
 # 9 UX and mockups
@@ -343,7 +363,7 @@ The counter starts at 0 / 5000 and tracks Unicode code points before normalisati
 
 A copied button can lose its destination. If no URL is visible, explain this limitation. For a low-signal result, display “This does not guarantee safety. Verify the sender through an official channel.” A service error provides no risk assessment.
 
-Users can submit feedback only from their own saved checks after signing in. Saving a check does not grant permission to use it for research.
+Show the expiry date before saving. Explain that early deletion and automatic expiry remove feedback too. Only the owner may comment on an active saved check. Saving grants no research consent.
 
 ## Earlier walkthrough
 
@@ -364,17 +384,15 @@ For this pilot the positive label, fraud, means a phishing email. The negative l
 
 After deduplication, create approximately 60/20/20 train/validation/test splits grouped by campaigns and domains, with language balance. Copies of the same template or campaign must not cross splits. Record the seed, identifiers and configuration hash. Select thresholds on validation only. If dates permit, additionally evaluate a later time slice.
 
-B0: deterministic text and URL rules.
+B0 applies deterministic text and URL rules. B1 uses logistic regression and is the primary experiment for RQ2. B2 is an optional multilingual encoder. Its availability does not affect the B1 experiment.
 
-B1: word/character TF-IDF with logistic regression.
+Train three B1 variants on the same split. B1-T uses word and character TF-IDF after replacing every visible URL with a common token. B1-U uses only structural URL features. B1-TU combines the same masked text features with the same URL features. Retain emails without links and use an all-zero URL vector for them.
 
-B2 uses a multilingual text encoder with structural URL features. Compare B0, B1 and B2 on the same test items. This comparison changes both the model and its inputs.
-
-Within B2, replace visible addresses with a common token in both text variants. Hold the text encoder, training examples and tuning procedure fixed. Give only the combined variant access to the extracted structural features. Run a URL-only control on the same test items. Define its no-URL fallback on validation data before testing.
+Fit the shared TF-IDF vocabulary and weights on training data only. Apply the same tuning procedure to each variant. Freeze thresholds on validation data. On the same test emails, subtract B1-T scores from B1-TU scores separately for RU and KZ. This measures the effect of URL structure beyond the presence of links. B1-U is a control.
 
 Record URL visibility and truncation by language. Where the original is available with consent, distinguish a lost hyperlink from an email that had no link. Otherwise mark the original link status unknown. Keep these messages in the main evaluation and report results by visible URL availability.
 
-The existing plan in tests/verification_plan.md (DIP-8) covers annotation and disagreement handling, campaign-grouped splits, training-only preprocessing, frozen validation thresholds, per-language metrics and uncertainty, and planned checks T1-T7. At the nominal 60/20/20 split, each language has approximately 30 fraudulent and 30 legitimate test messages; results will be pilot evidence with limited precision, not a broad performance guarantee. This protocol awaits team and supervisor review; no execution results are claimed.
+The existing plan in tests/verification_plan.md (DIP-8) covers annotation and disagreement handling, campaign-grouped splits, training-only preprocessing, frozen validation thresholds, per-language metrics and uncertainty, and planned checks T1–T8 (T8 is conditional). At the nominal 60/20/20 split, each language has approximately 30 fraudulent and 30 legitimate test messages; results will be pilot evidence with limited precision, not a broad performance guarantee. This protocol awaits team and supervisor review; no execution results are claimed.
 
 
 # 10 Metrics and acceptance criteria
@@ -386,7 +404,7 @@ The existing plan in tests/verification_plan.md (DIP-8) covers annotation and di
 | Latency | p50/p95/p99 and error rate; 1000 requests, 10 clients, local analysis, fixed CPU/RAM and versions. | NFR1: p95 ≤ 2 s; timeout ≤ 5 s. |
 | Privacy and API | History isolation, deletion, no raw text in logs; HTML and instruction-injection attempts. | Mandatory T1-T4 checks pass; the analyser does not open links. |
 | User flow | 5 volunteers; unassisted completion, task time and warning comprehension. | 4/5 complete a check; disclose all errors and small-sample limitations. |
-| Comparison | B0/B1/B2 on the same test split; paired bootstrap for the F1 difference; document configurations. | Report actual improvement or its absence; do not import results from other studies. |
+| Comparison | B1-TU minus B1-T for recall, FPR and F1 by language. Use the same campaign bootstrap samples for both variants to obtain 95% intervals. | Report both gains and losses. Include B1-U and B0 for context. B2 is optional. |
 
 ## Reporting results
 
@@ -451,7 +469,7 @@ Repository contributions, personal task assignments, the updated screenshot PDF,
 
 ## Local context and research
 
-Online sources [1] and [18]–[27] were accessed on 26 December 2026.
+Sources [1] and [22]–[27] were accessed on 26 December 2026. Sources [18]–[21] and [28] were checked on 31 December 2026.
 
 [1] Akimat of Tselinograd District, Kazakhstan, “[«Закон и порядок» и защита цифровых прав граждан на уровне Конституции: в Казахстане число кибер-мошенничеств сократилось на 40%, потерпевшим возмещено 5,9 млрд теңге](https://www.gov.kz/org/aqmola-selinograd/press/news/details/1308837?lang=ru),” Gov.kz, Oct. 12, 2026 (in Russian).
 
@@ -493,13 +511,13 @@ Online sources [1] and [18]–[27] were accessed on 26 December 2026.
 
 # References for products and technologies
 
-[18] Bitdefender, “[Bitdefender Scamio](https://www.bitdefender.com/en-sg/consumer/scamio),” Official product description.
+[18] Bitdefender, [Bitdefender Scamio](https://www.bitdefender.com/en-sg/consumer/scamio), [Privacy policy for home users, section 7.8](https://www.bitdefender.com/en-sg/site/view/legal-privacy-policy-for-home-users-solutions). Accessed 31 December 2026.
 
-[19] Norton, “[FAQ: Norton Genie](https://support.norton.com/sp/en/us/home/current/solutions/v20230717145233467),” Norton Support, Jun. 16, 2025.
+[19] Norton, [FAQ: Norton Genie](https://support.norton.com/sp/en/us/home/current/solutions/v20230717145233467), [Supported languages](https://support.norton.com/sp/en/gb/home/current/solutions/v202507031211511), [Products Privacy Notice, Norton Genie](https://us.norton.com/privacy/products-privacy-notice). Accessed 31 December 2026.
 
-[20] VirusTotal, “[How it works](https://docs.virustotal.com/docs/how-it-works) and [Private Scanning](https://docs.virustotal.com/docs/private-scanning),” Official documentation.
+[20] VirusTotal, [How it works](https://docs.virustotal.com/docs/how-it-works), [Private Scanning](https://docs.virustotal.com/docs/private-scanning), [Scan URL](https://docs.virustotal.com/reference/scan-url), [Public vs Premium API](https://docs.virustotal.com/reference/public-vs-premium-api). Accessed 31 December 2026.
 
-[21] Google, “[Google Safe Browsing](https://developers.google.com/safe-browsing),” Official documentation.
+[21] Google, [Google Safe Browsing](https://developers.google.com/safe-browsing), [API v5 overview](https://developers.google.com/safe-browsing/reference). Accessed 31 December 2026.
 
 [22] FastAPI, “[Features](https://fastapi.tiangolo.com/features/),” Official documentation.
 
@@ -512,3 +530,5 @@ Online sources [1] and [18]–[27] were accessed on 26 December 2026.
 [26] PostgreSQL Global Development Group, “[JSON Types](https://www.postgresql.org/docs/current/datatype-json.html),” Official documentation.
 
 [27] Telegram, “[Telegram Mini Apps](https://core.telegram.org/bots/webapps),” Official documentation.
+
+[28] Google, [OpenID Connect](https://developers.google.com/identity/openid-connect/openid-connect), [Verify the Google ID token on your server side](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token). Accessed 31 December 2026.

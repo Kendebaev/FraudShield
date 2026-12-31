@@ -175,7 +175,9 @@
     "title": "Bitdefender Scamio",
     "type": "Official product description",
     "url": "https://www.bitdefender.com/en-sg/consumer/scamio",
-    "accessed": "2026-12-26"
+    "accessed": "2026-12-31",
+    "additional_title": "Privacy policy for home users, section 7.8",
+    "additional_url": "https://www.bitdefender.com/en-sg/site/view/legal-privacy-policy-for-home-users-solutions"
   },
   {
     "id": "19",
@@ -185,7 +187,15 @@
     "type": "Official product support",
     "url": "https://support.norton.com/sp/en/us/home/current/solutions/v20230717145233467",
     "publication": "Norton Support, Jun. 16, 2025",
-    "accessed": "2026-12-26"
+    "accessed": "2026-12-31",
+    "additional_title": "Supported languages",
+    "additional_url": "https://support.norton.com/sp/en/gb/home/current/solutions/v202507031211511",
+    "related_pages": [
+      {
+        "title": "Products Privacy Notice, Norton Genie",
+        "url": "https://us.norton.com/privacy/products-privacy-notice"
+      }
+    ]
   },
   {
     "id": "20",
@@ -196,7 +206,17 @@
     "url": "https://docs.virustotal.com/docs/how-it-works",
     "additional_title": "Private Scanning",
     "additional_url": "https://docs.virustotal.com/docs/private-scanning",
-    "accessed": "2026-12-26"
+    "accessed": "2026-12-31",
+    "related_pages": [
+      {
+        "title": "Scan URL",
+        "url": "https://docs.virustotal.com/reference/scan-url"
+      },
+      {
+        "title": "Public vs Premium API",
+        "url": "https://docs.virustotal.com/reference/public-vs-premium-api"
+      }
+    ]
   },
   {
     "id": "21",
@@ -205,7 +225,9 @@
     "title": "Google Safe Browsing",
     "type": "Official documentation",
     "url": "https://developers.google.com/safe-browsing",
-    "accessed": "2026-12-26"
+    "accessed": "2026-12-31",
+    "additional_title": "API v5 overview",
+    "additional_url": "https://developers.google.com/safe-browsing/reference"
   },
   {
     "id": "22",
@@ -261,5 +283,16 @@
     "type": "Official documentation",
     "url": "https://core.telegram.org/bots/webapps",
     "accessed": "2026-12-26"
+  },
+  {
+    "id": "28",
+    "author": "Google",
+    "year": "n.d.",
+    "title": "OpenID Connect",
+    "type": "Official documentation",
+    "url": "https://developers.google.com/identity/openid-connect/openid-connect",
+    "additional_title": "Verify the Google ID token on your server side",
+    "additional_url": "https://developers.google.com/identity/gsi/web/guides/verify-google-id-token",
+    "accessed": "2026-12-31"
   }
 ]
